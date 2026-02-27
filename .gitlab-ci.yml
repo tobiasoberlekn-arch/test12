@@ -1,0 +1,47 @@
+stages:
+  - setup
+  - lint
+  - build
+  - test
+
+default:
+  image: node:20
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - node_modules/
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "master"
+
+setup:
+  stage: setup
+  script:
+    - npm ci
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+
+lint:
+  stage: lint
+  needs: ["setup"]
+  script:
+    - npm run lint
+
+build:
+  stage: build
+  needs: ["setup"]
+  script:
+    - npm run build
+
+test:
+  stage: test
+  needs: ["setup"]
+  script:
+    - npm run test --workspaces --if-present

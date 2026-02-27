@@ -1,0 +1,20 @@
+{
+  "name": "modular-angular-node-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Modulares Monorepo mit Angular Frontend, Node.js Backend und shared Libraries",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/api & npm run start -w apps/web",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run start -w apps/web",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

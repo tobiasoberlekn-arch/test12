@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribution guidelines
+    url: ../CONTRIBUTING.md
+    about: Bitte zuerst die Projektregeln lesen.
